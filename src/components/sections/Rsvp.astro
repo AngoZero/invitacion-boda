@@ -1,0 +1,39 @@
+---
+import { event } from '../../data/event';
+import RsvpForm from '../interactive/RsvpForm';
+---
+
+<section
+  class="parallax-section py-24 md:py-32 text-white relative"
+  style="background-image: url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1920&q=80'); background-position: center;"
+>
+  <div class="parallax-overlay"></div>
+
+  <div class="relative z-10 max-w-xl mx-auto px-6 space-y-10">
+    <div class="text-center space-y-4">
+      <h2 class="font-display text-sm tracking-[0.3em] uppercase text-gold-400 fade-in-up">
+        Confirmación
+      </h2>
+      <h3 class="font-script text-4xl md:text-5xl text-white fade-in-up delay-100">
+        ¿Nos acompañas?
+      </h3>
+      <p class="font-body text-lg text-white/70 fade-in-up delay-200">
+        Confirma tu asistencia para que podamos preparar todo con mucho cariño
+      </p>
+    </div>
+
+    <div class="bg-white/95 backdrop-blur-sm rounded-lg shadow-xl p-8 md:p-10 fade-in-up delay-300">
+      <RsvpForm client:visible />
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-10 bg-zinc-900 text-center">
+  <p class="font-script text-3xl text-gold-400">
+    {event.couple.person1} & {event.couple.person2}
+  </p>
+  <p class="font-body text-zinc-500 mt-2 text-sm">
+    Con todo nuestro amor &#10084;
+  </p>
+</footer>

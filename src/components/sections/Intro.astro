@@ -1,0 +1,33 @@
+---
+import { event } from '../../data/event';
+---
+
+<section class="py-24 md:py-32 bg-cream">
+  <div class="max-w-3xl mx-auto px-6 text-center space-y-8">
+    <!-- Ornament -->
+    <div class="ornament-separator fade-in-up">
+      <span class="text-gold-400 text-2xl">&#10045;</span>
+    </div>
+
+    <!-- Title -->
+    <h2 class="font-script text-4xl md:text-5xl text-gold-600 fade-in-up delay-100">
+      Nuestra Historia
+    </h2>
+
+    <!-- Message -->
+    <p class="font-body text-xl md:text-2xl leading-relaxed text-zinc-600 fade-in-up delay-200">
+      {event.welcomeMessage}
+    </p>
+
+    <!-- Quote -->
+    <blockquote class="font-body italic text-lg text-zinc-500 fade-in-up delay-300">
+      "El amor no se mide por el tiempo que llevas mirando a alguien,<br />
+      sino por el tiempo que no puedes dejar de hacerlo."
+    </blockquote>
+
+    <!-- Ornament bottom -->
+    <div class="ornament-separator fade-in-up delay-400">
+      <span class="text-gold-400 text-2xl">&#10045;</span>
+    </div>
+  </div>
+</section>

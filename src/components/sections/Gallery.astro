@@ -1,0 +1,21 @@
+---
+import { event } from '../../data/event';
+import GalleryLightbox from '../interactive/GalleryLightbox';
+---
+
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-6xl mx-auto px-6 space-y-12">
+    <div class="text-center space-y-4">
+      <h2 class="font-display text-sm tracking-[0.3em] uppercase text-gold-400 fade-in-up">
+        Galería
+      </h2>
+      <h3 class="font-script text-4xl md:text-5xl text-gold-600 fade-in-up delay-100">
+        Nuestros Momentos
+      </h3>
+    </div>
+
+    <div class="fade-in-up delay-200">
+      <GalleryLightbox client:visible images={event.gallery} />
+    </div>
+  </div>
+</section>

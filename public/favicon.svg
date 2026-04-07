@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="45" fill="none" stroke="#DAB165" stroke-width="2"/>
+  <text x="28" y="62" font-family="serif" font-size="30" font-weight="400" fill="#DAB165">I</text>
+  <text x="44" y="55" font-family="cursive" font-size="16" fill="#DAB165">&amp;</text>
+  <text x="56" y="62" font-family="serif" font-size="30" font-weight="400" fill="#DAB165">D</text>
+</svg>

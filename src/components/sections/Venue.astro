@@ -1,0 +1,47 @@
+---
+import { event } from '../../data/event';
+import { MapPin, Clock, Navigation } from 'lucide-react';
+---
+
+<section
+  class="parallax-section py-32 md:py-40 text-white relative"
+  style="background-image: url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1920&q=80'); background-position: center;"
+>
+  <div class="parallax-overlay"></div>
+
+  <div class="relative z-10 max-w-2xl mx-auto px-6 text-center space-y-8">
+    <h2 class="font-display text-sm tracking-[0.3em] uppercase text-gold-400 fade-in-up">
+      Recepción
+    </h2>
+
+    <h3 class="font-script text-4xl md:text-5xl text-white fade-in-up delay-100">
+      {event.venue.name}
+    </h3>
+
+    <div class="space-y-4 fade-in-up delay-200">
+      <div class="flex items-center justify-center gap-2 text-white/80">
+        <MapPin size={18} className="text-gold-400 shrink-0" />
+        <span class="font-body text-lg">
+          {event.venue.address}, {event.venue.city}
+        </span>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 text-white/80">
+        <Clock size={18} className="text-gold-400 shrink-0" />
+        <span class="font-body text-lg">{event.venue.time}</span>
+      </div>
+    </div>
+
+    <div class="fade-in-up delay-300 pt-4">
+      <a
+        href={event.venue.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-8 py-3 border border-gold-400 text-gold-400 font-display text-sm tracking-[0.2em] uppercase rounded-sm hover:bg-gold-400 hover:text-white transition-colors duration-300"
+      >
+        <Navigation size={16} />
+        Cómo llegar
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import { event } from '../../data/event';
+import SvgLogo from '../ui/SvgLogo.astro';
+import CountdownTimer from '../interactive/CountdownTimer';
+
+const months = [
+  'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+  'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre',
+];
+
+const dateStr = `${event.date.day} de ${months[event.date.month - 1]} de ${event.date.year}`;
+---
+
+<section
+  id="hero"
+  class="parallax-section min-h-screen flex flex-col items-center justify-center text-center text-white relative"
+  style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80'); background-position: center 30%;"
+>
+  <div class="parallax-overlay"></div>
+
+  <div class="relative z-10 px-4 space-y-8">
+    <!-- SVG Logo -->
+    <div class="hero-element hero-el-1">
+      <SvgLogo person1={event.couple.person1} person2={event.couple.person2} />
+    </div>
+
+    <!-- Names -->
+    <div class="hero-element hero-el-2">
+      <h1 class="font-script text-5xl md:text-7xl lg:text-8xl text-gold-400">
+        {event.couple.person1}
+        <span class="inline-block mx-1 md:mx-3 text-white/60">&</span>
+        {event.couple.person2}
+      </h1>
+    </div>
+
+    <!-- Ornament -->
+    <div class="hero-element hero-el-3 ornament-separator">
+      <span class="font-display text-gold-400 text-sm tracking-[0.3em] uppercase">Nos casamos</span>
+    </div>
+
+    <!-- Date -->
+    <p class="hero-element hero-el-4 font-display text-lg md:text-xl tracking-[0.2em] text-white/80">
+      {dateStr}
+    </p>
+
+    <!-- Countdown -->
+    <div class="hero-element hero-el-5 pt-4">
+      <CountdownTimer client:load targetDate={event.date} />
+    </div>
+  </div>
+
+</section>

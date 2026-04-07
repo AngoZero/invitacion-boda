@@ -1,0 +1,31 @@
+---
+---
+
+<script>
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px',
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  const initScrollAnimations = () => {
+    const selectors = '.fade-in-up, .fade-in, .scale-in, .fade-in-left, .fade-in-right';
+    document.querySelectorAll(selectors).forEach((el) => observer.observe(el));
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initScrollAnimations);
+  } else {
+    initScrollAnimations();
+  }
+
+  document.addEventListener('astro:page-load', initScrollAnimations);
+</script>

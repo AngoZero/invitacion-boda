@@ -1,0 +1,118 @@
+---
+import { event } from '../../data/event';
+const i1 = event.couple.person1.charAt(0);
+const i2 = event.couple.person2.charAt(0);
+---
+
+<div id="preloader" class="preloader">
+  <div class="envelope-scene">
+
+    <!-- Wrapper that clips card at envelope top edge -->
+    <div class="env-wrapper">
+      <!-- Card — slides up, clipped by wrapper -->
+      <div class="env-card" id="envelope-card">
+        <div class="env-card-content">
+          <div class="env-card-border">
+            <div class="env-card-ornament-top">&#8258;</div>
+            <p class="font-display text-[9px] md:text-[11px] tracking-[0.35em] uppercase text-gold-600/70 mb-3">
+              Estás invitado a la boda de
+            </p>
+            <h2 class="font-script text-3xl md:text-5xl text-gold-500 leading-tight">
+              {event.couple.person1}
+            </h2>
+            <span class="font-script text-lg md:text-2xl text-gold-400/50 block my-0.5">&</span>
+            <h2 class="font-script text-3xl md:text-5xl text-gold-500 leading-tight">
+              {event.couple.person2}
+            </h2>
+            <div class="env-card-line"></div>
+            <p class="font-display text-[8px] md:text-[10px] tracking-[0.3em] uppercase text-gold-600/50">
+              Abre para descubrir los detalles
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Envelope body -->
+      <div class="envelope" id="envelope">
+        <!-- Back panel with gold liner -->
+        <div class="env-back">
+          <div class="env-liner"></div>
+        </div>
+
+        <!-- Front panel -->
+        <div class="env-front">
+          <div class="env-front-inner">
+            <div class="env-fold-left"></div>
+            <div class="env-fold-right"></div>
+            <div class="env-fold-bottom"></div>
+          </div>
+        </div>
+
+        <!-- Flap (triangle) -->
+        <div class="env-flap" id="envelope-flap">
+          <div class="env-flap-inner"></div>
+        </div>
+
+        <!-- Wax seal -->
+        <div class="env-seal" id="envelope-seal">
+          <div class="env-seal-inner">
+            <span class="font-display text-[11px] md:text-[13px] text-white font-semibold tracking-wider">
+              {i1}&{i2}
+            </span>
+          </div>
+          <div class="env-seal-shine"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hint -->
+    <p class="env-hint font-display text-[10px] md:text-xs tracking-[0.25em] uppercase text-gold-400/40 mt-10" id="envelope-hint">
+      Toca el sobre para abrir
+    </p>
+  </div>
+</div>
+
+<script>
+  const preloader = document.getElementById('preloader');
+  const envelope = document.getElementById('envelope');
+  const seal = document.getElementById('envelope-seal');
+  const card = document.getElementById('envelope-card');
+  const hint = document.getElementById('envelope-hint');
+  const wrapper = document.querySelector('.env-wrapper');
+
+  let opened = false;
+
+  function openEnvelope() {
+    if (opened) return;
+    opened = true;
+
+    // 1. Seal breaks
+    seal?.classList.add('break');
+    hint?.classList.add('hide');
+
+    // 2. Flap opens
+    setTimeout(() => envelope?.classList.add('opened'), 500);
+
+    // 3. Expand wrapper overflow so card can emerge, then card rises
+    setTimeout(() => {
+      wrapper?.classList.add('card-emerging');
+      card?.classList.add('reveal');
+    }, 1400);
+
+    // 4. Fade out
+    setTimeout(() => preloader?.classList.add('fade-out'), 4200);
+
+    // 5. Gone + hero starts
+    setTimeout(() => {
+      preloader?.classList.add('hidden');
+      document.getElementById('hero')?.classList.add('animate-in');
+    }, 5200);
+  }
+
+  preloader?.addEventListener('click', openEnvelope, { once: true });
+
+  // Auto-open after 4s
+  window.addEventListener('load', () => {
+    setTimeout(() => { if (!opened) openEnvelope(); }, 4000);
+  });
+</script>

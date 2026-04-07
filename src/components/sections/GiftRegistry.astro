@@ -1,0 +1,79 @@
+---
+import { event } from '../../data/event';
+import { Gift, Copy } from 'lucide-react';
+---
+
+<!-- Banner parallax -->
+<section
+  class="parallax-section py-20 text-white relative"
+  style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1920&q=80'); background-position: center;"
+>
+  <div class="parallax-overlay"></div>
+  <div class="relative z-10 text-center">
+    <h2 class="font-display text-sm tracking-[0.3em] uppercase text-gold-400 fade-in-up">
+      Mesa de Regalos
+    </h2>
+    <p class="font-script text-4xl md:text-5xl text-white mt-4 fade-in-up delay-100">
+      Lluvia de Sobres
+    </p>
+  </div>
+</section>
+
+<!-- Details -->
+<section class="py-20 md:py-24 bg-cream">
+  <div class="max-w-lg mx-auto px-6 text-center space-y-8">
+    <div class="flex justify-center fade-in-up">
+      <div class="w-16 h-16 rounded-full bg-gold-100 flex items-center justify-center">
+        <Gift size={28} className="text-gold-600" />
+      </div>
+    </div>
+
+    <p class="font-body text-lg text-zinc-600 fade-in-up delay-100">
+      Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, puedes hacerlo a través de:
+    </p>
+
+    <!-- Bank card -->
+    <div class="bg-white rounded-lg shadow-md p-6 space-y-4 fade-in-up delay-200">
+      <div class="flex items-center justify-center">
+        <img src="/images/bbva-logo.png" alt="BBVA" class="h-8 w-auto" />
+      </div>
+
+      <p class="font-body text-zinc-500 text-sm">{event.bankAccount.holder}</p>
+
+      <div class="flex items-center justify-center gap-3">
+        <span class="font-display text-xl md:text-2xl tracking-[0.15em] text-zinc-800" id="card-number">
+          {event.bankAccount.cardNumber}
+        </span>
+        <button
+          id="copy-card-btn"
+          class="text-gold-600 hover:text-gold-700 transition-colors"
+          aria-label="Copiar número de tarjeta"
+        >
+          <Copy size={18} />
+        </button>
+      </div>
+
+      <p class="font-body text-zinc-400 text-xs">CLABE: {event.bankAccount.clabe}</p>
+    </div>
+
+    <p class="font-body text-zinc-500 italic fade-in-up delay-300">
+      También habrá buzón de sobres en el evento
+    </p>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById('copy-card-btn');
+  const cardNumber = document.getElementById('card-number');
+
+  copyBtn?.addEventListener('click', async () => {
+    const text = cardNumber?.textContent?.replace(/\s/g, '') ?? '';
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.classList.add('text-green-600');
+      setTimeout(() => copyBtn.classList.remove('text-green-600'), 2000);
+    } catch {
+      // Fallback silencioso
+    }
+  });
+</script>

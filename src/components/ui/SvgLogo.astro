@@ -1,0 +1,129 @@
+---
+interface Props {
+  person1: string;
+  person2: string;
+}
+
+const { person1, person2 } = Astro.props;
+const initial1 = person1.charAt(0);
+const initial2 = person2.charAt(0);
+---
+
+<div class="svg-logo w-52 h-52 md:w-72 md:h-72 mx-auto relative">
+  <svg
+    viewBox="0 0 300 300"
+    xmlns="http://www.w3.org/2000/svg"
+    class="w-full h-full"
+  >
+    <!-- Outer circle -->
+    <circle
+      cx="150"
+      cy="150"
+      r="140"
+      fill="none"
+      stroke="#DAB165"
+      stroke-width="0.5"
+      style="stroke-dasharray: 880; stroke-dashoffset: 880;"
+    />
+
+    <!-- Inner circle -->
+    <circle
+      cx="150"
+      cy="150"
+      r="125"
+      fill="none"
+      stroke="#DAB165"
+      stroke-width="0.3"
+      opacity="0.5"
+      style="stroke-dasharray: 785; stroke-dashoffset: 785;"
+    />
+
+    <!-- Top decorative flourish -->
+    <path
+      d="M120,65 Q135,55 150,60 Q165,55 180,65"
+      fill="none"
+      stroke="#DAB165"
+      stroke-width="0.8"
+      opacity="0"
+      class="logo-flourish"
+    />
+
+    <!-- Bottom decorative flourish -->
+    <path
+      d="M120,235 Q135,245 150,240 Q165,245 180,235"
+      fill="none"
+      stroke="#DAB165"
+      stroke-width="0.8"
+      opacity="0"
+      class="logo-flourish"
+    />
+
+    <!-- Left decorative dot -->
+    <circle cx="65" cy="150" r="2" fill="#DAB165" opacity="0" class="logo-dot" />
+
+    <!-- Right decorative dot -->
+    <circle cx="235" cy="150" r="2" fill="#DAB165" opacity="0" class="logo-dot" />
+
+    <!-- Initial 1 -->
+    <text
+      x="105"
+      y="175"
+      font-family="Cinzel, serif"
+      font-size="72"
+      font-weight="400"
+      fill="#DAB165"
+      text-anchor="middle"
+      opacity="0"
+      class="logo-initial"
+    >
+      {initial1}
+    </text>
+
+    <!-- Ampersand in script -->
+    <text
+      x="150"
+      y="158"
+      font-family="Great Vibes, cursive"
+      font-size="36"
+      fill="rgba(255,255,255,0.6)"
+      text-anchor="middle"
+      opacity="0"
+      class="logo-amp"
+    >
+      &amp;
+    </text>
+
+    <!-- Initial 2 -->
+    <text
+      x="195"
+      y="175"
+      font-family="Cinzel, serif"
+      font-size="72"
+      font-weight="400"
+      fill="#DAB165"
+      text-anchor="middle"
+      opacity="0"
+      class="logo-initial"
+    >
+      {initial2}
+    </text>
+
+    <!-- Horizontal line left -->
+    <line
+      x1="75" y1="195"
+      x2="75" y2="195"
+      stroke="#DAB165"
+      stroke-width="0.5"
+      class="logo-line-left"
+    />
+
+    <!-- Horizontal line right -->
+    <line
+      x1="225" y1="195"
+      x2="225" y2="195"
+      stroke="#DAB165"
+      stroke-width="0.5"
+      class="logo-line-right"
+    />
+  </svg>
+</div>

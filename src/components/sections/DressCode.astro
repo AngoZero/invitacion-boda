@@ -1,0 +1,74 @@
+---
+import { event } from '../../data/event';
+---
+
+<section class="py-24 md:py-32 bg-cream">
+  <div class="max-w-3xl mx-auto px-6 text-center space-y-10">
+    <div class="space-y-3">
+      <h2 class="font-display text-sm tracking-[0.3em] uppercase text-gold-400 fade-in-up">
+        Código de Vestimenta
+      </h2>
+      <h3 class="font-display text-3xl md:text-4xl text-zinc-800 fade-in-up delay-100">
+        {event.dressCode.style}
+      </h3>
+    </div>
+
+    <!-- Reference images -->
+    <div class="flex flex-col md:flex-row justify-center gap-8 md:gap-12 fade-in-up delay-200">
+      <!-- Man -->
+      <div class="text-center space-y-4 group">
+        <div class="relative w-44 h-60 md:w-52 md:h-72 mx-auto overflow-hidden rounded-sm shadow-lg">
+          <img
+            src="/images/dresscode-man.png"
+            alt="Traje formal de caballero"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-4">
+            <p class="font-display text-sm tracking-[0.2em] uppercase text-white">Caballeros</p>
+            <p class="font-body text-white/80 text-sm mt-1">Traje oscuro & corbata</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="hidden md:flex flex-col items-center justify-center">
+        <div class="w-px h-16 bg-gold-300/40"></div>
+        <span class="font-script text-2xl text-gold-400 my-3">&</span>
+        <div class="w-px h-16 bg-gold-300/40"></div>
+      </div>
+
+      <!-- Woman -->
+      <div class="text-center space-y-4 group">
+        <div class="relative w-44 h-60 md:w-52 md:h-72 mx-auto overflow-hidden rounded-sm shadow-lg">
+          <img
+            src="/images/dresscode-woman.png"
+            alt="Vestido largo de dama"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-4">
+            <p class="font-display text-sm tracking-[0.2em] uppercase text-white">Damas</p>
+            <p class="font-body text-white/80 text-sm mt-1">Vestido largo o cocktail</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color warning -->
+    <div class="fade-in-up delay-300 space-y-4">
+      <div class="inline-flex items-center gap-3 px-6 py-3 bg-white rounded-full shadow-sm border border-gold-200/60">
+        <div class="w-5 h-5 rounded-full bg-white border-2 border-zinc-300 relative">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-[2px] h-6 bg-red-400 rotate-45 rounded-full"></div>
+          </div>
+        </div>
+        <span class="font-body text-zinc-600">
+          Favor de evitar el color <span class="font-semibold text-gold-600">{event.dressCode.avoidColor}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
